@@ -10,9 +10,8 @@ test: picoasm
 	./picoasm --test
 
 examples: picoasm
-	./picoasm add.pasm
-	./picoasm sum_loop.pasm
-	./picoasm memory_or.pasm
+	printf "5\n" | ./picoasm factorial.pasm
+	printf "10\n" | ./picoasm fibonacci.pasm
 
 clean:
 	rm -f picoasm

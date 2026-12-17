@@ -1,0 +1,25 @@
+PicoASM Final Demonstration Results
+
+Example 1: factorial.pasm
+Input: 5
+Expected result: 120
+Command: printf "5\n" | ./picoasm factorial.pasm
+Actual result: 120
+
+Edge case for Example 1
+Input: 0
+Expected result: 1
+Command: printf "0\n" | ./picoasm factorial.pasm
+Actual result: 1
+
+Example 2: fibonacci.pasm
+Input: 10
+Expected result: 55
+Command: printf "10\n" | ./picoasm fibonacci.pasm
+Actual result: 55
+
+Edge case for Example 2
+Input: 0
+Expected result: 0
+Command: printf "0\n" | ./picoasm fibonacci.pasm
+Actual result: 0

@@ -1,14 +1,18 @@
-# PicoASM Module 2: Working Implementation
+# PicoASM Final Demonstration
 
-PicoASM is implemented as a small assembler and interpreter in C++17. It supports the complete 16-instruction core set from Module 1, labels, comments, memory, branches, arithmetic, logic, and I/O.
+PicoASM is a custom 16-bit assembly language with a C++17 assembler and interpreter. This repository is the Route 1 final demonstration for the project.
 
-## Build
+## Project goal
+
+PicoASM gives users a small assembly language that demonstrates registers, fixed-width instruction encoding, labels, arithmetic, logic, memory, branches, and I/O. The interpreter executes assembled programs and reports their output.
+
+## Build and run
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic picoasm.cpp -o picoasm
+make
 ```
 
-## Run the examples
+Run the original examples:
 
 ```bash
 ./picoasm add.pasm
@@ -16,84 +20,70 @@ g++ -std=c++17 -Wall -Wextra -pedantic picoasm.cpp -o picoasm
 ./picoasm memory_or.pasm
 ```
 
-Expected outputs:
-
-```text
-add.pasm       -> 12
-sum_loop.pasm  -> 15
-memory_or.pasm -> 255
-```
-
-## Run automated tests
+Run the two final nontrivial examples:
 
 ```bash
-./picoasm --test
+printf "5\n" | ./picoasm factorial.pasm
+printf "10\n" | ./picoasm fibonacci.pasm
 ```
 
-The test suite contains 12 tests: arithmetic, memory, looping, branching, bitwise operations, character output, NOP, invalid registers, immediate overflow, undefined labels, and invalid memory addresses.
-
-## Implementation decisions
-
-- Labels are resolved in a two-pass assembly process.
-- Instructions are encoded as 16-bit words according to the Module 1 specification.
-- Memory contains 512 16-bit words.
-- Branches use absolute instruction addresses because the original specification defined 9-bit branch addresses.
-- Port 0 prints integers, port 1 prints ASCII characters, port 2 reads an integer, and port 3 prints a newline.
-- The interpreter stops after 100,000 instructions if a program does not halt, preventing accidental infinite loops during testing.
-
-## Progress report
-
-### Completed
-
-- Implemented all 16 PicoASM instructions.
-- Implemented two-pass label resolution.
-- Implemented register and immediate validation.
-- Implemented memory load and store operations.
-- Implemented arithmetic and logical operations.
-- Implemented conditional branches and jumps.
-- Implemented input and output ports.
-- Implemented the three Module 1 example programs.
-- Added 12 automated tests, including invalid input tests.
-- Verified that the project builds and runs with the documented commands.
-
-### Blocked
-
-- No major blockers remain for the proof-of-concept implementation.
-
-### Remaining work
-
-- Add a separate listing mode that displays machine-code encodings.
-- Add more extensive flag testing for carry and signed overflow.
-- Add a standalone assembler output file format.
-- Add interactive debugging with register and memory inspection.
-- Expand the test suite to cover every opcode and boundary value.
-
-## Proof-of-concept demonstration
-
-Running:
+Run the automated tests:
 
 ```bash
-./picoasm --test
+make test
 ```
 
-produces:
+## Final examples
+
+### Example 1: Factorial
+
+`factorial.pasm` reads an integer and calculates its factorial using repeated addition because PicoASM does not have a multiply instruction.
 
 ```text
-PASS addition
-PASS subtraction
-PASS memory
-PASS loop
-PASS branch zero
-PASS bitwise OR
-PASS character output
-PASS nop
-PASS invalid register
-PASS immediate overflow
-PASS undefined label
-PASS bad memory address
-12/12 tests passed.
+Input: 5
+Expected output: 120
+Actual output: 120
 ```
+
+The edge case input 0 produces 1.
+
+### Example 2: Fibonacci
+
+`fibonacci.pasm` reads an integer and calculates the corresponding Fibonacci number using an iterative loop.
+
+```text
+Input: 10
+Expected output: 55
+Actual output: 55
+```
+
+The edge case input 0 produces 0.
+
+See `demo_results.txt` for all commands and results.
+
+## Implementation
+
+- 16-bit instruction words
+- Eight registers, `R0` through `R7`
+- 512-word memory
+- Two-pass label resolution
+- Arithmetic and bitwise instructions
+- Load/store instructions
+- Absolute jumps and conditional branches
+- Integer and character I/O ports
+- Runtime instruction limit to stop accidental infinite loops
+
+## Test results
+
+The project includes 12 automated tests covering arithmetic, subtraction, memory, looping, branches, bitwise OR, character output, NOP, invalid registers, immediate overflow, undefined labels, and invalid memory addresses. All 12 tests pass. The two final examples add four input/output checks, including two edge cases.
+
+## Limitations
+
+- The language does not currently implement multiplication, division, or signed comparison instructions.
+- Runtime input is expected to be a valid integer.
+- The interpreter does not yet provide a visual debugger.
+- Branch addresses are absolute rather than PC-relative.
 
 ## Sources and collaboration
 
-The implementation is based on the PicoASM language specification from Final Project Module 1 and the course reading for Final Project Module 2. No external code was used.
+The design is based on the course reading and the PicoASM specification from Part I. No outside code was used.
